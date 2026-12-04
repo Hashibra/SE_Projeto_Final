@@ -130,17 +130,11 @@ void jogar() {
 }
 
 void embaralhar() {
-  for (int posicao = 3; posicao > 0; posicao--) {
-    int numero = random(0, x + 1);
-    byte aux = ordem[posicao];
-    ordem[posicao] = ordem[numero];
+  for (int i = 3; i > 0; i--) {
+    int numero = random(0, i + 1);
+    byte aux = ordem[i];
+    ordem[i] = ordem[numero];
     ordem[numero] = aux;
-  }
-}
-
-void apagarLeds() {
-  for (int N_led = 0; N_led < 4; N_led++) {
-    digitalWrite(led_desafio[N_LED], LOW);
   }
 }
 
