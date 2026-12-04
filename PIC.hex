@@ -1,0 +1,382 @@
+sbit LCD_RS at RB4_bit;
+sbit LCD_EN at RB5_bit;
+sbit LCD_D4 at RB0_bit;
+sbit LCD_D5 at RB1_bit;
+sbit LCD_D6 at RB2_bit;
+sbit LCD_D7 at RB3_bit;
+
+sbit LCD_RS_Direction at TRISB4_bit;
+sbit LCD_EN_Direction at TRISB5_bit;
+sbit LCD_D4_Direction at TRISB0_bit;
+sbit LCD_D5_Direction at TRISB1_bit;
+sbit LCD_D6_Direction at TRISB2_bit;
+sbit LCD_D7_Direction at TRISB3_bit;
+
+char teclado();
+unsigned char dificuldade();
+void idle();
+void resultado(unsigned char acertos);
+void desafio4();
+
+void tocarPWM(unsigned int freq, unsigned int duracao_ms);
+void somInicio();
+void somProximo();
+void somAcerto();
+void somErro();
+void somVitoriaTotal();
+void somVitoriaParcial();
+void somDerrotaTotal();
+
+void main() {
+    char cmd;
+    unsigned char alvo;
+    unsigned char acertos;
+    char texto[17];
+
+    TRISA0_bit = 1;
+    ADC_Init();
+    ADCON1 = 0x0E;
+
+    TRISC2_bit = 0;
+    RC2_bit = 0;
+
+    TRISD0_bit = 0;
+    TRISD1_bit = 0;
+    TRISD2_bit = 0;
+    TRISD3_bit = 0;
+
+    TRISD4_bit = 1;
+    TRISD5_bit = 1;
+    TRISD6_bit = 1;
+
+    RD0_bit = 1;
+    RD1_bit = 1;
+    RD2_bit = 1;
+    RD3_bit = 1;
+
+    UART1_Init(9600);
+    Lcd_Init();
+    Delay_ms(100);
+
+    Lcd_Cmd(_LCD_CLEAR);
+    Lcd_Cmd(_LCD_CURSOR_OFF);
+
+    idle();
+
+    while (1) {
+        if (UART1_Data_Ready()) {
+            cmd = UART1_Read();
+
+            switch (cmd) {
+                case '1':
+                    while (!UART1_Data_Ready());
+                    alvo = UART1_Read();
+                    Lcd_Cmd(_LCD_CLEAR);
+                    Lcd_Out(1, 1, "MOVA A MAO!");
+                    sprintf(texto, "Cm: %d cm", (int)alvo);
+                    Lcd_Out(2, 1, texto);
+                    break;
+
+                case '2':
+                    Lcd_Cmd(_LCD_CLEAR);
+                    Lcd_Out(1, 1, "TAMPE O SENSOR!");
+                    break;
+
+                case '3':
+                    while (!UART1_Data_Ready());
+                    alvo = UART1_Read();
+                    Lcd_Cmd(_LCD_CLEAR);
+                    Lcd_Out(1, 1, "GIRE O EIXO!");
+                    sprintf(texto, "Alvo: %d %%", (int)alvo);
+                    Lcd_Out(2, 1, texto);
+                    break;
+
+                case '4':
+                    desafio4();
+                    break;
+
+                case 'A':
+                    Lcd_Cmd(_LCD_CLEAR);
+                    Lcd_Out(1, 1, "CONCLUIDO!");
+                    somAcerto();
+                    break;
+
+                case 'E':
+                    Lcd_Cmd(_LCD_CLEAR);
+                    Lcd_Out(1, 1, "TEMPO ESGOTADO!");
+                    somErro();
+                    break;
+
+                case 'N':
+                    Lcd_Cmd(_LCD_CLEAR);
+                    Lcd_Out(1, 1, "PROXIMO");
+                    Lcd_Out(2, 1, "DESAFIO...");
+                    somProximo();
+                    break;
+
+                case 'C':
+                    Lcd_Cmd(_LCD_CLEAR);
+                    Lcd_Out(1, 1, "CALCULANDO");
+                    Lcd_Out(2, 1, "RESULTADO...");
+                    break;
+
+                case 'F':
+                    while (!UART1_Data_Ready());
+                    acertos = UART1_Read();
+                    resultado(acertos);
+                    idle();
+                    break;
+            }
+        }
+    }
+}
+
+void tocarPWM(unsigned int freq, unsigned int duracao_ms) {
+    switch (freq) {
+        case 600:  PWM1_Init(600);  break;
+        case 700:  PWM1_Init(700);  break;
+        case 800:  PWM1_Init(800);  break;
+        case 900:  PWM1_Init(900);  break;
+        case 1000: PWM1_Init(1000); break;
+        case 1200: PWM1_Init(1200); break;
+        case 1400: PWM1_Init(1400); break;
+        case 1600: PWM1_Init(1600); break;
+        case 2000: PWM1_Init(2000); break;
+        case 2400: PWM1_Init(2400); break;
+        default:   PWM1_Init(1000); break;
+    }
+    PWM1_Set_Duty(127);
+    PWM1_Start();
+    VDelay_ms(duracao_ms);
+    PWM1_Stop();
+    RC2_bit = 0;
+}
+
+void somInicio() {
+    tocarPWM(1000, 90);
+    Delay_ms(20);
+    tocarPWM(1400, 90);
+    Delay_ms(20);
+    tocarPWM(1600, 90);
+    Delay_ms(20);
+    tocarPWM(2000, 180);
+}
+
+void somProximo() {
+    tocarPWM(1000, 70);
+    Delay_ms(30);
+    tocarPWM(1400, 110);
+}
+
+void somAcerto() {
+    tocarPWM(1400, 75);
+    Delay_ms(15);
+    tocarPWM(1600, 75);
+    Delay_ms(15);
+    tocarPWM(2400, 150);
+}
+
+void somErro() {
+    tocarPWM(800, 160);
+    Delay_ms(30);
+    tocarPWM(600, 280);
+}
+
+void somVitoriaTotal() {
+    tocarPWM(1000, 110);
+    Delay_ms(20);
+    tocarPWM(1400, 110);
+    Delay_ms(20);
+    tocarPWM(1600, 110);
+    Delay_ms(20);
+    tocarPWM(2000, 220);
+    Delay_ms(40);
+    tocarPWM(1600, 110);
+    Delay_ms(20);
+    tocarPWM(2400, 450);
+}
+
+void somVitoriaParcial() {
+    tocarPWM(1000, 120);
+    Delay_ms(25);
+    tocarPWM(1200, 120);
+    Delay_ms(25);
+    tocarPWM(1400, 150);
+    Delay_ms(35);
+    tocarPWM(1200, 110);
+    Delay_ms(20);
+    tocarPWM(1600, 320);
+}
+
+void somDerrotaTotal() {
+    tocarPWM(1000, 180);
+    Delay_ms(30);
+    tocarPWM(900, 180);
+    Delay_ms(30);
+    tocarPWM(800, 180);
+    Delay_ms(30);
+    tocarPWM(700, 220);
+    Delay_ms(40);
+    tocarPWM(600, 500);
+}
+
+char teclado() {
+    RD0_bit = 0; RD1_bit = 1; RD2_bit = 1; RD3_bit = 1;
+    Delay_us(50);
+    if (RD4_bit == 0) return '1';
+    if (RD5_bit == 0) return '2';
+    if (RD6_bit == 0) return '3';
+
+    RD0_bit = 1; RD1_bit = 0; RD2_bit = 1; RD3_bit = 1;
+    Delay_us(50);
+    if (RD4_bit == 0) return '4';
+    if (RD5_bit == 0) return '5';
+    if (RD6_bit == 0) return '6';
+
+    RD0_bit = 1; RD1_bit = 1; RD2_bit = 0; RD3_bit = 1;
+    Delay_us(50);
+    if (RD4_bit == 0) return '7';
+    if (RD5_bit == 0) return '8';
+    if (RD6_bit == 0) return '9';
+
+    return 0;
+}
+
+unsigned char dificuldade() {
+    unsigned int leitura = ADC_Read(0);
+
+    if (leitura < 341) {
+        return 10;
+    }
+    if (leitura < 682) {
+        return 8;
+    } else {
+        return 5;
+    }
+}
+
+void idle() {
+    char c = 0;
+    unsigned char tempo_dificuldade = 0;
+
+    Lcd_Cmd(_LCD_CURSOR_OFF);
+
+    while (c != 'I') {
+        Lcd_Cmd(_LCD_CLEAR);
+        Delay_ms(300);
+        Lcd_Out(1, 6, "BOP IT!");
+        Lcd_Out(2, 2, "APERTE O BOTAO");
+        Delay_ms(300);
+
+        if (UART1_Data_Ready()) {
+            c = UART1_Read();
+        }
+    }
+
+    tempo_dificuldade = dificuldade();
+    UART1_Write(tempo_dificuldade);
+
+    Lcd_Cmd(_LCD_CLEAR);
+    Lcd_Out(1, 4, "PREPARANDO");
+    Lcd_Out(2, 7, "JOGO");
+    somInicio();
+}
+
+void resultado(unsigned char acertos) {
+    char texto[17];
+
+    Lcd_Cmd(_LCD_CLEAR);
+
+    if (acertos == 4) {
+        Lcd_Out(1, 1, "PARABENS :)");
+        sprintf(texto, "Score: %d/4", (int)acertos);
+        Lcd_Out(2, 1, texto);
+        somVitoriaTotal();
+        Delay_ms(6750);
+    } else if (acertos >= 2) {
+        if (acertos == 3) {
+            Lcd_Out(1, 1, "QUASE LA!");
+        } else {
+            Lcd_Out(1, 1, "FOI POR POUCO!");
+        }
+        sprintf(texto, "Score: %d/4", (int)acertos);
+        Lcd_Out(2, 1, texto);
+        somVitoriaParcial();
+        Delay_ms(7050);
+    } else {
+        if (acertos == 1) {
+            Lcd_Out(1, 1, "FOI POR POUCO!");
+        } else {
+            Lcd_Out(1, 1, "TENTE NOVAMENTE");
+        }
+        sprintf(texto, "Score: %d/4", (int)acertos);
+        Lcd_Out(2, 1, texto);
+        somDerrotaTotal();
+        Delay_ms(6600);
+    }
+}
+
+void desafio4() {
+    char senha[5];
+    char digitado[5];
+    unsigned int tempo = 0;
+    unsigned int limite_ms = 0;
+    unsigned char segundos = 0;
+    unsigned char N_sorteado = 0;
+    char tecla = 0;
+
+    while (!UART1_Data_Ready());
+    segundos = UART1_Read();
+    limite_ms = (unsigned int)segundos * 1000u;
+
+    for (N_sorteado = 0; N_sorteado < 4; N_sorteado++) {
+        while (!UART1_Data_Ready());
+        senha[N_sorteado] = UART1_Read();
+    }
+    senha[4] = '\0';
+
+    Lcd_Cmd(_LCD_CLEAR);
+    Lcd_Out(1, 1, "DIGITE!");
+    Lcd_Out(2, 1, senha);
+
+    N_sorteado = 0;
+    tempo = 0;
+
+    while (tempo < limite_ms) {
+        tecla = teclado();
+
+        if (tecla >= '1' && tecla <= '9') {
+            digitado[N_sorteado] = tecla;
+            N_sorteado++;
+
+            while (teclado() != 0 && tempo < limite_ms) {
+                Delay_ms(10);
+                tempo += 10;
+            }
+
+            if (N_sorteado == 4) {
+                digitado[4] = '\0';
+                Lcd_Cmd(_LCD_CLEAR);
+
+                if (strcmp(digitado, senha) == 0) {
+                    Lcd_Out(1, 1, "CONCLUIDO!");
+                    UART1_Write('A');
+                    somAcerto();
+                } else {
+                    Lcd_Out(1, 1, "SENHA ERRADA!");
+                    UART1_Write('E');
+                    somErro();
+                }
+                return;
+            }
+        }
+
+        Delay_ms(10);
+        tempo += 10;
+    }
+
+    Lcd_Cmd(_LCD_CLEAR);
+    Lcd_Out(1, 1, "TEMPO ESGOTADO!");
+    UART1_Write('E');
+    somErro();
+}
