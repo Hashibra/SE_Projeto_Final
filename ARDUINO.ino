@@ -91,7 +91,7 @@ void loop() {
                     ordem[pos] = ordem[numero];
                     ordem[numero] = aux;
                 }
-                delay(4000); // 1s da leitura + 4s = 5s totais no PIC
+                delay(4000);
 
                 for (int x = 0; x < 4; x++) {
                     posicao = x;
