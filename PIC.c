@@ -30,7 +30,7 @@ void tocarPWM(unsigned int frequencia, unsigned int duracao_ms) {
 	PWM2_Start();
 	VDelay_ms(duracao_ms);
 	PWM2_Stop();
-	PORTC.RC1 = 0;
+	PORTC.RC1 = 1;
 }
 
 void somInicio() {
@@ -149,13 +149,13 @@ void resultado(unsigned char ac) {
 		somVitoriaTotal();
 		Delay_ms(6750);
 	} else if (ac == 3) {
-		Lcd_Out(1, 4, "QUASE LA!");
+		Lcd_Out(1, 2, "FOI POR POUCO!");
 		sprintf(t, "Score: %d/4", (int)ac);
 		Lcd_Out(2, 4, t);
 		somVitoriaParcial();
 		Delay_ms(7050);
 	} else if (ac == 2) {
-		Lcd_Out(1, 2, "FOI POR POUCO!");
+		Lcd_Out(1, 4, "QUASE LA!");
 		sprintf(t, "Score: %d/4", (int)ac);
 		Lcd_Out(2, 4, t);
 		somVitoriaParcial();
@@ -220,10 +220,14 @@ void desafio4() {
 				if (strcmp(digitado, senha) == 0) {
 					Lcd_Out(1, 4, "CONCLUIDO!");
 					UART1_Write('A');
+					UART1_Write_Text(digitado);
+					UART1_Write('\n');
 					somAcerto();
 				} else {
 					Lcd_Out(1, 2, "SENHA ERRADA!");
 					UART1_Write('E');
+					UART1_Write_Text(digitado);
+					UART1_Write('\n');
 					somErro();
 				}
 				return;
@@ -234,9 +238,12 @@ void desafio4() {
 		t += 10;
 	}
 
+	digitado[posicao] = '\0';
 	Lcd_Cmd(_LCD_CLEAR);
 	Lcd_Out(1, 1, "TEMPO ESGOTADO!");
 	UART1_Write('E');
+	UART1_Write_Text(digitado);
+	UART1_Write('\n');
 	somErro();
 }
 
@@ -253,7 +260,7 @@ void main() {
 	ADCON1 = 0x0E;
 
 	TRISC.RC1 = 0;
-	PORTC.RC1 = 0;
+	PORTC.RC1 = 1;
 
 	INTCON2.RBPU = 0;
 	TRISB = 0x07;
@@ -291,7 +298,8 @@ void main() {
 					jogando = 1;
 				}
 			}
-		} else {
+		}
+		else {
 			if (UART1_Data_Ready()) {
 				comando = UART1_Read();
 
