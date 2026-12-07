@@ -35,12 +35,11 @@ unsigned long debounce_delay = 50;
 
 unsigned char ordem[4] = {1, 2, 3, 4};
 
-unsigned long limite = 8000;
+unsigned long limite = 0;
 
 void setup() {
     Serial.begin(9600);
     Serial2.begin(9600);
-    Serial2.setTimeout(100); // Evita travar 1s na leitura da String da senha
 
     pinMode(botao, INPUT_PULLUP);
     pinMode(sensor2_infra, INPUT);
