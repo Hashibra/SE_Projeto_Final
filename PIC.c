@@ -161,7 +161,7 @@ void resultado(unsigned char ac) {
 		somVitoriaParcial();
 		Delay_ms(7050);
 	} else if (ac == 1) {
-		Lcd_Out(1, 2, "FOI POR POUCO!");
+		Lcd_Out(1, 4, "QUASE LA!");
 		sprintf(t, "Score: %d/4", (int)ac);
 		Lcd_Out(2, 4, t);
 		somDerrotaTotal();
