@@ -6,6 +6,21 @@ O Bop It! original pede ações rápidas ao jogador, como apertar, girar e puxar
 
 Tecnicamente, o jogo é uma reprodução do Bop It! com dois microcontroladores trocando dados por **USART**: um **Arduino Mega 2560**, responsável pelos sensores e pela lógica do jogo, e um **PIC18F4520**, responsável pela interface com o jogador (LCD, buzzer, teclado e dificuldade). A comunicação entre eles é **assíncrona** e **full duplex**: cada placa transmite e recebe em linhas separadas (TX e RX), sem sinal de clock compartilhado.
 
+## Estrutura do repositório
+### Código principal
+- [`ARDUINO.ino`](ARDUINO.ino): código completo do Arduino Mega (sensores, lógica do jogo, LEDs e monitor serial).
+- [`PIC.c`](PIC.c): código completo do PIC18F4520 (LCD, buzzer, teclado e dificuldade), escrito no mikroC PRO for PIC.
+
+### Códigos de teste
+Antes de integrar tudo, cada parte do projeto foi testada separadamente. Esses códigos servem para validar uma peça de cada vez e ajudam a identificar se um problema vem do hardware ou da lógica do jogo.
+
+- [`(final)_botao_teste.c`](%28final%29_botao_teste.c): teste do botão.
+- [`(final)_dificuldade_teste.ino`](%28final%29_dificuldade_teste.ino): teste da escolha de dificuldade.
+- [`(final)_infravermelho_teste.ino`](%28final%29_infravermelho_teste.ino): teste do sensor infravermelho.
+- [`(final)_potenciometro_teste.ino`](%28final%29_potenciometro_teste.ino): teste do potenciômetro.
+- [`(final)_teclado_teste.ino`](%28final%29_teclado_teste.ino): teste do teclado matricial.
+- [`(final)_ultrassonico_teste.ino`](%28final%29_ultrassonico_teste.ino): teste do sensor ultrassônico.
+
 ## Como o jogo funciona?
 O jogador aperta o botão START e passa por **4 desafios**, em ordem aleatória e sem repetição. Cada desafio tem um tempo limite definido pela dificuldade escolhida no trimpot do PIC. As instruções aparecem no LCD, o andamento aparece no monitor serial do Arduino e o resultado de cada desafio acende (ou pisca) um LED.
 
