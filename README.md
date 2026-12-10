@@ -8,7 +8,7 @@ Tecnicamente, o jogo é uma reprodução do Bop It! com dois microcontroladores 
 
 ## Estrutura do repositório
 ### Código principal
-- [`ARDUINO.ino`](ARDUINO.ino): código completo do Arduino Mega (sensores, lógica do jogo, LEDs e monitor serial).
+- [`ARDUINO.ino`](ARDUINO.ino): código completo do Arduino Mega 2560 (sensores, lógica do jogo, LEDs e monitor serial).
 - [`PIC.c`](PIC.c): código completo do PIC18F4520 (LCD, buzzer, teclado e dificuldade), escrito no mikroC PRO for PIC.
 
 ### Códigos de teste
