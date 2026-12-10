@@ -14,7 +14,7 @@ Tecnicamente, o jogo é uma reprodução do Bop It! com dois microcontroladores 
 ### Códigos de teste
 Antes de integrar tudo, cada parte do projeto foi testada separadamente. Esses códigos servem para validar uma peça de cada vez e ajudam a identificar se um problema vem do hardware ou da lógica do jogo.
 
-- [`(final)_botao_teste.c`](%28final%29_botao_teste.c): teste do botão.
+- [`(final)_botao_teste.ino`](%28final%29_botao_teste.ino): teste do botão.
 - [`(final)_dificuldade_teste.ino`](%28final%29_dificuldade_teste.ino): teste da escolha de dificuldade.
 - [`(final)_infravermelho_teste.ino`](%28final%29_infravermelho_teste.ino): teste do sensor infravermelho.
 - [`(final)_potenciometro_teste.ino`](%28final%29_potenciometro_teste.ino): teste do potenciômetro.
