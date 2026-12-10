@@ -90,13 +90,13 @@ Os resultados de acerto e erro permanecem na tela por 4 s antes do próximo desa
 ## Materiais
 - 1 Arduino Mega 2560
 - 1 placa com PIC18F4520 (com LCD 16x2, buzzer e trimpot de dificuldade)
-- 1 gravador PICkit 2
+- 1 gravador MicroICD (compatível com PICkit 2)
 - 1 sensor ultrassônico HC-SR04
 - 1 módulo sensor infravermelho
 - 1 potenciômetro B10K
 - 1 teclado matricial 3x3
 - 1 botão (push button)
-- 4 LEDs com resistores de 100 Ω
+- 4 LEDs com resistores de 330 Ω
 - Jumpers e protoboard
 
 ## Hardware
@@ -180,16 +180,16 @@ O PIC toca uma melodia curta para cada situação: início, próximo desafio, ac
 ## Como executar
 1. **Arduino Mega:** instale a biblioteca **NewPing** (Gerenciador de Bibliotecas da IDE), abra o `.ino` e faça o upload.
 2. **PIC18F4520, compilação:** compile o `.c` no **mikroC PRO for PIC** (oscilador configurado conforme sua placa). O compilador gera o arquivo `.hex`.
-3. **PIC18F4520, gravação:** conecte o gravador **PICkit 2** ao PIC, abra o **PICkit2 Programmer**, selecione o PIC18F4520, importe o arquivo `.hex` (menu *File > Import Hex*) e clique em *Write*.
+3. **PIC18F4520, gravação:** conecte o gravador **MicroICD** ao PIC, abra o **PICkit2 Programmer**, selecione o PIC18F4520, importe o arquivo `.hex` (menu *File > Import Hex*) e clique em *Write*.
 4. Faça as ligações da seção de hardware, incluindo o GND em comum.
-5. Abra o monitor serial do Arduino a **9600 baud rate** para acompanhar o jogo.
+5. Abra o monitor serial do Arduino a **9600 baud** para acompanhar o jogo.
 6. Gire o trimpot do PIC para a dificuldade desejada.
 7. Aperte o botão START e jogue.
 
 ## Bibliotecas e ferramentas
 - Arduino IDE + biblioteca `NewPing`
 - mikroC PRO for PIC (bibliotecas `Lcd`, `ADC`, `UART` e `PWM`) para escrever e compilar o código do PIC
-- PICkit2 Programmer para gravar o `.hex` no PIC
+- PICkit2 Programmer (software) para gravar o `.hex` no PIC, usando o gravador MicroICD
 
 ## Autoria e agradecimentos
 Luana Cabral Hashimoto – Sistemas Embarcados, UNIFESP – 02/2026.
