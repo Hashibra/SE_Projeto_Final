@@ -60,20 +60,20 @@ O jogador aperta o botão START e passa por **4 desafios**, em ordem aleatória 
 ## Dificuldade
 O trimpot da placa do PIC, ligado ao AN0, é lido no início de cada partida e define o tempo limite de **todos** os desafios:
 
-- Trimpot no início do curso: **10 s** por desafio
-- Trimpot na posição intermediária: **8 s** por desafio
-- Trimpot no fim do curso: **5 s** por desafio
+- Trimpot no início do curso: **10 s** por desafio.
+- Trimpot na posição intermediária: **8 s** por desafio.
+- Trimpot no fim do curso: **5 s** por desafio.
 
 O PIC divide a leitura do ADC em três faixas iguais e envia o valor escolhido ao Arduino em 1 byte, logo após receber o comando de início.
 
 ## Resultado final
 Exibido no LCD e no monitor serial, com um som diferente para cada faixa. A segunda linha do LCD sempre mostra `Score: X/4`.
 
-- **4 acertos:** `PARABÉNS :)`, com o som de vitória total
-- **3 acertos:** `FOI POR POUCO!`, com o som de vitória parcial
-- **2 acertos:** `QUASE LÁ!`, com o som de vitória parcial
-- **1 acerto:** `QUASE LÁ!`, com o som de derrota
-- **0 acertos:** `TENTE NOVAMENTE`, com o som de derrota
+- **4 acertos:** `PARABÉNS :)`, com o som de vitória total.
+- **3 acertos:** `FOI POR POUCO!`, com o som de vitória parcial.
+- **2 acertos:** `QUASE LÁ!`, com o som de vitória parcial.
+- **1 acerto:** `QUASE LÁ!`, com o som de derrota.
+- **0 acertos:** `TENTE NOVAMENTE`, com o som de derrota.
 
 ## Feedback ao jogador
 **LEDs (Arduino).**
@@ -82,9 +82,9 @@ São 4 LEDs, um para cada posição da partida, acesos da esquerda para a direit
 - **Erro ou tempo esgotado:** o LED pisca 3 vezes e continua apagado.
 
 **Mensagens de cada desafio (PIC).**
-- Acerto: `CONCLUIDO!`
-- Tempo esgotado: `TEMPO ESGOTADO!`
-- Senha errada (desafio 4): `SENHA ERRADA!`
+- Acerto: `CONCLUIDO!`.
+- Tempo esgotado: `TEMPO ESGOTADO!`.
+- Senha errada (desafio 4): `SENHA ERRADA!`.
 
 Os resultados de acerto e erro permanecem na tela por 4 s antes do próximo desafio.
 
@@ -103,39 +103,39 @@ Os resultados de acerto e erro permanecem na tela por 4 s antes do próximo desa
 - Lê o trimpot de dificuldade (ADC) e envia o tempo ao Arduino.
 
 ## Materiais
-- 1 Arduino Mega 2560
-- 1 placa com PIC18F4520 (com LCD 16x2, buzzer e trimpot de dificuldade)
-- 1 gravador MicroICD (compatível com PICkit 2)
-- 1 sensor ultrassônico HC-SR04
-- 1 módulo sensor infravermelho
-- 1 potenciômetro B10K
-- 1 teclado matricial 3x3
-- 1 botão (push button)
-- 4 LEDs com resistores de 330 Ω
-- Jumpers e protoboard
+- 1 Arduino Mega 2560.
+- 1 placa com PIC18F4520 (com LCD 16x2, buzzer e trimpot de dificuldade).
+- 1 gravador MicroICD (compatível com PICkit 2).
+- 1 sensor ultrassônico HC-SR04.
+- 1 módulo sensor infravermelho.
+- 1 potenciômetro B10K.
+- 1 teclado matricial 3x3.
+- 1 botão (push button).
+- 4 LEDs com resistores de 330 Ω.
+- Jumpers e protoboard.
 
 ## Hardware
 ### Arduino Mega 2560
-- **Botão START** (`INPUT_PULLUP`): pino 3
-- **Sensor infravermelho:** pino 2
-- **Sensor ultrassônico:** TRIG no pino 12 e ECHO no pino 13
-- **Potenciômetro (desafio 3):** pino A5
-- **LEDs de acerto/erro (desafios 1 a 4):** pinos 8, 9, 10 e 11, cada um com resistor de 100 Ω
-- **Comunicação com o PIC:** Serial2 (TX2 e RX2)
+- **Botão START** (`INPUT_PULLUP`): pino 3.
+- **Sensor infravermelho:** pino 2.
+- **Sensor ultrassônico:** TRIG no pino 12 e ECHO no pino 13.
+- **Potenciômetro (desafio 3):** pino A5.
+- **LEDs de acerto/erro (desafios 1 a 4):** pinos 8, 9, 10 e 11, cada um com resistor de 330 Ω.
+- **Comunicação com o PIC:** Serial2 (TX2 e RX2).
 
 ### PIC18F4520
-- **LCD:** RS em RE2, EN em RE1 e D4 a D7 em RD4 a RD7
-- **Teclado matricial 3x3:** linhas em RD1, RD2 e RD3; colunas em RB0, RB1 e RB2 (com pull-up interno do PORTB)
-- **Trimpot de dificuldade:** RA0 (AN0)
-- **Buzzer:** RC1 (saída do PWM2)
-- **USART:** RC6 (TX) e RC7 (RX)
+- **LCD:** RS em RE2, EN em RE1 e D4 a D7 em RD4 a RD7.
+- **Teclado matricial 3x3:** linhas em RD1, RD2 e RD3; colunas em RB0, RB1 e RB2 (com pull-up interno do PORTB).
+- **Trimpot de dificuldade:** RA0 (AN0).
+- **Buzzer:** RC1 (saída do PWM2).
+- **USART:** RC6 (TX) e RC7 (RX).
 
 ### Ligação entre as placas
-- TX2 do Arduino no RX do PIC
-- TX do PIC no RX2 do Arduino
-- **GND em comum** entre as duas placas
-- Comunicação a **9600 baud**, 8 bits de dados, sem paridade, 1 stop bit
-- Ambas as placas operam com lógica de 5 V
+- TX2 do Arduino no RX do PIC.
+- TX do PIC no RX2 do Arduino.
+- **GND em comum** entre as duas placas.
+- Comunicação a **9600 baud**, 8 bits de dados, sem paridade, 1 stop bit.
+- Ambas as placas operam com lógica de 5 V.
 
 ## Protocolo de comunicação (USART)
 Cada mensagem começa com um caractere de comando, seguido dos bytes de dados quando houver.
@@ -201,9 +201,9 @@ O PIC toca uma melodia curta para cada situação: início, próximo desafio, ac
 7. Aperte o botão START e jogue.
 
 ## Bibliotecas e ferramentas
-- Arduino IDE + biblioteca `NewPing`
-- mikroC PRO for PIC (bibliotecas `Lcd`, `ADC`, `UART` e `PWM`) para escrever e compilar o código do PIC
-- PICkit2 Programmer (software) para gravar o `.hex` no PIC, usando o gravador MicroICD
+- Arduino IDE + biblioteca `NewPing`.
+- mikroC PRO for PIC (bibliotecas `Lcd`, `ADC`, `UART` e `PWM`) para escrever e compilar o código do PIC.
+- PICkit2 Programmer (software) para gravar o `.hex` no PIC, usando o gravador MicroICD.
 
 ## Autoria e agradecimentos
 Luana Cabral Hashimoto – Sistemas Embarcados, UNIFESP – 02/2026.
