@@ -89,7 +89,7 @@ São 4 LEDs, um para cada posição da partida, acesos da esquerda para a direit
 Os resultados de acerto e erro permanecem na tela por 4 s antes do próximo desafio.
 
 ## Divisão de tarefas
-**Arduino Mega**
+**Arduino Mega 2560**
 - Lê os sensores (ultrassônico, infravermelho e potenciômetro) e o botão START (com debounce de 50 ms).
 - Sorteia a ordem dos desafios (embaralhamento Fisher-Yates), os alvos e a senha do desafio 4.
 - Controla o tempo, valida os acertos e conta o placar.
@@ -175,7 +175,6 @@ Arduino → PIC : 'F' 3             (3 acertos)
 O PIC toca uma melodia curta para cada situação: início, próximo desafio, acerto, erro, vitória total, vitória parcial e derrota. Os sons são gerados com o módulo PWM2 (pino RC1) com 50% de duty, em frequências de 600 Hz a 2400 Hz. Melodias de acerto e vitória usam notas ascendentes; erro e derrota usam notas descendentes.
 
 ## Como o código funciona
-
 ### Arduino (`ARDUINO.ino`)
 - `setup()`: inicia `Serial` (monitor) e `Serial2` (PIC) a 9600 baud, configura os pinos e inicializa o gerador de números aleatórios com uma leitura analógica do pino A1.
 - `loop()`: espera o botão START (com debounce). Ao apertar, zera o placar e os LEDs, envia `'I'`, lê a dificuldade, embaralha a ordem dos desafios, executa os 4 desafios, envia `'C'` e `'F'` com o placar e imprime o resultado no monitor.
