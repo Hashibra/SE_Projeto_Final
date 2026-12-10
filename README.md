@@ -207,4 +207,5 @@ O PIC toca uma melodia curta para cada situação: início, próximo desafio, ac
 
 ## Autoria e agradecimentos
 Luana Cabral Hashimoto – Sistemas Embarcados, UNIFESP – 02/2026.
+
 Agradecimentos a Docente Fernanda Quelho Rossi e ao Técnico Adriano Brandão.
