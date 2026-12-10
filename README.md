@@ -157,20 +157,6 @@ Cada mensagem começa com um caractere de comando, seguido dos bytes de dados qu
 - `'A'` + senha digitada + `'\n'`: desafio 4 correto.
 - `'E'` + senha digitada + `'\n'`: desafio 4 errado ou tempo esgotado.
 
-### Exemplo de uma partida
-```
-Arduino → PIC : 'I'
-PIC → Arduino : 8                 (dificuldade: 8 s)
-Arduino → PIC : '3' 60            (desafio 3, alvo 60%)
-Arduino → PIC : 'A'               (acertou)
-Arduino → PIC : 'N'               (próximo desafio)
-Arduino → PIC : '4' 8 '1' '5' '2' '9'
-PIC → Arduino : 'A' "1529" '\n'   (senha correta)
-...
-Arduino → PIC : 'C'               (calculando)
-Arduino → PIC : 'F' 3             (3 acertos)
-```
-
 ## Sons (buzzer)
 O PIC toca uma melodia curta para cada situação: início, próximo desafio, acerto, erro, vitória total, vitória parcial e derrota. Os sons são gerados com o módulo PWM2 (pino RC1) com 50% de duty, em frequências de 600 Hz a 2400 Hz. Melodias de acerto e vitória usam notas ascendentes; erro e derrota usam notas descendentes.
 
